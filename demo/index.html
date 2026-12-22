@@ -446,6 +446,21 @@ and a newline, the way a typewriter would set them. The rest of this sentence is
           <div class="sample"><p class="body measure indent" data-target>Type is not a silent thing. Every letter was drawn, cut and cast by a hand that argued with the one before it, and it is the space between the letters, not any single glyph, that decides whether a page is read or skipped.</p></div>
         </section>
 
+        <section data-case="text-indent-words" data-unit="words">
+          <div><h3 class="case-title">text-indent, split=words</h3><p class="case-expect">The first line is indented once. A unit is an inline-block, which inherits the indent and must be told not to repeat it.</p><p class="case-result"></p></div>
+          <div class="sample"><p class="body measure indent" data-target>Type is not a silent thing. Every letter was drawn, cut and cast by a hand that argued with the one before it, and it is the space between the letters, not any single glyph, that decides whether a page is read or skipped.</p></div>
+        </section>
+
+        <section data-case="text-indent-chars" data-unit="chars">
+          <div><h3 class="case-title">text-indent, split=chars</h3><p class="case-expect">The first line is indented once, not again by the word and again by the character inside it.</p><p class="case-result"></p></div>
+          <div class="sample"><p class="body measure indent" data-target>Type is not a silent thing. Every letter was drawn, cut and cast by a hand that argued with the one before it, and it is the space between the letters, not any single glyph, that decides whether a page is read or skipped.</p></div>
+        </section>
+
+        <section data-case="text-indent-first-letter">
+          <div><h3 class="case-title">text-indent with ::first-letter</h3><p class="case-expect">The styled glyph sits at the indent, in a box of its own that must not indent it a second time.</p><p class="case-result"></p></div>
+          <div class="sample"><p class="body measure indent first-letter" data-target>Type is not a silent thing. Every letter was drawn, cut and cast by a hand that argued with the one before it, and it is the space between the letters, not any single glyph, that decides whether a page is read or skipped.</p></div>
+        </section>
+
         <section data-case="float-left">
           <div><h3 class="case-title">Float at the start</h3><p class="case-expect">A floated thumbnail before the text. It is not text, so it is not a unit and the reveal never moves it: it is put back in front of the first line block, which the lines after it are shortened by exactly as they were.</p><p class="case-result"></p></div>
           <div class="sample"><p class="body measure" data-target><span class="thumb"></span>Type is not a silent thing. Every letter was drawn, cut and cast by a hand that argued with the one before it, and it is the space between the letters, not any single glyph, that decides whether a page is read or skipped. A second sentence so the copy runs past the float and back to the full measure.</p></div>

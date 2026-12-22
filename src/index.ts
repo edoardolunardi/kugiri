@@ -1126,7 +1126,9 @@ const emptySink = (): Sink => ({ lines: [], words: [], chars: [], masks: [] });
 function wrapper(tag: "div" | "span", context: Context, css: string) {
   const el = document.createElement(tag);
 
-  context.created.set(el, css);
+  // Every span made here is an inline-block, which inherits `text-indent` and would apply it again
+  // to its own first line; only a line block keeps the indent.
+  context.created.set(el, tag === "span" ? `${css};text-indent:0` : css);
 
   return el;
 }
@@ -1673,7 +1675,8 @@ function restateFirstLetter(line: HTMLElement, firstLetter: FirstLetter, split: 
   range.setStart(node, start);
   range.setEnd(node, start + grapheme.length);
   range.surroundContents(glyph);
-  glyph.style.cssText = `display:inline-block;${firstLetter.declarations}`;
+  // A floated glyph is left to inherit the indent: Chrome paints it indented, WebKit and Firefox do not.
+  glyph.style.cssText = `display:inline-block${floated ? "" : ";text-indent:0"};${firstLetter.declarations}`;
 
   if (!floated) {
     return;

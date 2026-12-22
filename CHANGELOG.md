@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A target with a `text-indent` split into words or chars had its first line pushed along by the
+  indent again, once for every box around a glyph, and a restated `::first-letter` did the same in
+  a lines split. Units, masks, spaces, hyphens and an in-flow first letter no longer repeat it.
+
 ## [0.5.3] - 2026-09-16
 
 ### Fixed
